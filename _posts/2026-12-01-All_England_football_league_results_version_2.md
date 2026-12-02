@@ -37,12 +37,32 @@ For version 2 I wanted to take that club-by-club approach across the whole file.
 
 Every row in the database got a permanent _audit ID_, which acts as the matches 'fingerprint'. The ID stays the same if/when the date changes this helps us evidence the match results against additional data as we find it. The model underpinning the AI agents was OpenAI's gpt-6.2-astra, the main part I had to build was a way to divide up the research, keep the sources and decide when the evidence justified an edit. An _agent_ here means a separate working session with a particular brief, access to research tools and somewhere to save its findings. There were four jobs:
 
-| Job               | What it did                                                                                                                                                                                                                       |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Coordinator       | Divided up the seasons and clubs, assigned work, and brought the findings together. If both clubs queried the same fixture, the coordinator kept both sets of evidence under one match ID.                                        |
-| Club historian    | Investigated one club at a time. It compared the season's fixture list in both directions (including games that might be missing from my file), followed name changes and looked for League decisions affecting points.           |
-| Database auditor  | Used Python to check things we could calculate exactly, such as whether the goals agreed with the result, whether a fixture appeared twice, and whether a season's matches and points adjustments reproduced the published table. |
-| Evidence verifier | Took a proposed correction back to its sources, looked for a contrary account and recorded which fields the evidence actually supported. Verifiers also sampled entries the historians had left alone.                            | {: .job-table}
+<table class="job-table">
+  <thead>
+    <tr>
+      <th scope="col">Job</th>
+      <th scope="col">What it did</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Coordinator</td>
+      <td>Divided up the seasons and clubs, assigned work, and brought the findings together. If both clubs queried the same fixture, the coordinator kept both sets of evidence under one match ID.</td>
+    </tr>
+    <tr>
+      <td>Club historian</td>
+      <td>Investigated one club at a time. It compared the season's fixture list in both directions (including games that might be missing from my file), followed name changes and looked for League decisions affecting points.</td>
+    </tr>
+    <tr>
+      <td>Database auditor</td>
+      <td>Used Python to check things we could calculate exactly, such as whether the goals agreed with the result, whether a fixture appeared twice, and whether a season's matches and points adjustments reproduced the published table.</td>
+    </tr>
+    <tr>
+      <td>Evidence verifier</td>
+      <td>Took a proposed correction back to its sources, looked for a contrary account and recorded which fields the evidence actually supported. Verifiers also sampled entries the historians had left alone.</td>
+    </tr>
+  </tbody>
+</table>
 
 Each club had its own research notebook and source register. Where practical, the home and away historians did their first pass without seeing each other's conclusions. (Purely from an implementation point of view the work was queued in SQLite, so another session could resume an interrupted season with the newspaper references, unresolved questions and completed checks already to hand.)
 
