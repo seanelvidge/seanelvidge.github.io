@@ -42,9 +42,7 @@ Every row in the database got a permanent _audit ID_, which acts as the matches 
 | Coordinator       | Divided up the seasons and clubs, assigned work, and brought the findings together. If both clubs queried the same fixture, the coordinator kept both sets of evidence under one match ID.                                        |
 | Club historian    | Investigated one club at a time. It compared the season's fixture list in both directions (including games that might be missing from my file), followed name changes and looked for League decisions affecting points.           |
 | Database auditor  | Used Python to check things we could calculate exactly, such as whether the goals agreed with the result, whether a fixture appeared twice, and whether a season's matches and points adjustments reproduced the published table. |
-| Evidence verifier | Took a proposed correction back to its sources, looked for a contrary account and recorded which fields the evidence actually supported. Verifiers also sampled entries the historians had left alone.                            |
-
-{: .job-table}
+| Evidence verifier | Took a proposed correction back to its sources, looked for a contrary account and recorded which fields the evidence actually supported. Verifiers also sampled entries the historians had left alone.                            | {: .job-table}
 
 Each club had its own research notebook and source register. Where practical, the home and away historians did their first pass without seeing each other's conclusions. (Purely from an implementation point of view the work was queued in SQLite, so another session could resume an interrupted season with the newspaper references, unresolved questions and completed checks already to hand.)
 
