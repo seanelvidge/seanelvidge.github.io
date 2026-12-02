@@ -10,6 +10,25 @@ related_posts: true
 giscus_comments: true
 ---
 
+<style>
+.job-table {
+    width: 100%;
+}
+
+.job-table th,
+.job-table td {
+    padding: 10px 15px;
+    vertical-align: top;
+}
+
+.job-table th:first-child,
+.job-table td:first-child {
+    width: 25%;
+    padding-right: 20px;
+    white-space: nowrap;
+}
+</style>
+
 I originally put together a plain text (CSV) of English league results going back to 1888 so I could ask questions like "[how much has home advantage changed?]({% post_url 2025-01-13-Home_advantage_in_English_football %})" without first spending a weekend assembling the data. However, once the file was available, people also started using it the other way round. Someone who knew their club's history could look up a particular Saturday and spot something I had missed. Those corrections have been a valuable part of maintaining the database.
 
 For version 2 I wanted to take that club-by-club approach across the whole file. Could AI agents help find the awkward cases, track down the evidence, and, most importantly, leave enough of a trail of evidence for somebody else (me!) to check their work? There's an obvious trap here. Much of the early data in my original file came from other collated databases, including the fantastic work of [James Curley](http://dx.doi.org/10.5281/zenodo.13158), the [Rec.Sport.Soccer Statistics Foundation](https://www.rsssf.org/) and the [English National Football Archive](https://www.enfa.co.uk/). If an agent finds the same score on a website that also used these all we have learned is how accurately the score was copied, not verified additional accounts of the match.
@@ -24,6 +43,7 @@ Every row in the database got a permanent _audit ID_, which acts as the matches 
 | Club historian    | Investigated one club at a time. It compared the season's fixture list in both directions (including games that might be missing from my file), followed name changes and looked for League decisions affecting points.           |
 | Database auditor  | Used Python to check things we could calculate exactly, such as whether the goals agreed with the result, whether a fixture appeared twice, and whether a season's matches and points adjustments reproduced the published table. |
 | Evidence verifier | Took a proposed correction back to its sources, looked for a contrary account and recorded which fields the evidence actually supported. Verifiers also sampled entries the historians had left alone.                            |
+{: .job-table}
 
 Each club had its own research notebook and source register. Where practical, the home and away historians did their first pass without seeing each other's conclusions. (Purely from an implementation point of view the work was queued in SQLite, so another session could resume an interrupted season with the newspaper references, unresolved questions and completed checks already to hand.)
 
