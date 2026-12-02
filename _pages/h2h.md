@@ -85,7 +85,7 @@ tags: football
     </div>
   </section>
   <p id="h2h-data-note" class="rankings-note"></p>
-  <p class="rankings-note">League matches only, using the <a href="https://github.com/seanelvidge/England-football-results">English football results database</a>. Cup matches are not included. Club colours and crests come from <a href="https://github.com/seanelvidge/England-football-results/blob/main/EnglishTeamLogos.csv">EnglishTeamLogos.csv</a>.</p>
+  <p class="rankings-note">Head-to-head records count league meetings even if the result was later expunged from the standings. Scores come from the <a href="https://github.com/seanelvidge/England-football-results">English football results database</a>. Club colours and crests come from <a href="https://github.com/seanelvidge/England-football-results/blob/main/Club_Logos_Colours.csv">Club_Logos_Colours.csv</a>.</p>
   <noscript>Enable JavaScript to compare teams.</noscript>
 </div>
 

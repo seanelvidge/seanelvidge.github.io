@@ -75,11 +75,14 @@ If we look to extrapolate the trends in the data we can try and estimate what wi
 
 <html>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.3.0/papaparse.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js"></script>
 
 <script>
-  const resultsUrl = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults.csv";
+  const resultsUrl = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/League_Results.csv";
+  // The site theme also loads Chart.js while the results are downloading.
+  const HomeAdvantageChart = window.Chart;
 
   // Create chart variables in the global scope
   let resultsChart, divisionChart;
@@ -312,7 +315,7 @@ If we look to extrapolate the trends in the data we can try and estimate what wi
 
   function createResultsChart(chartData) {
     const ctx = document.getElementById('resultsChart').getContext('2d');
-    resultsChart = new Chart(ctx, {
+    resultsChart = new HomeAdvantageChart(ctx, {
       type: 'line',
       data: chartData,
       options: {
@@ -401,7 +404,7 @@ If we look to extrapolate the trends in the data we can try and estimate what wi
 
   function createDivisionChart(chartData) {
     const ctx = document.getElementById("divisionChart").getContext("2d");
-    divisionChart = new Chart(ctx, {
+    divisionChart = new HomeAdvantageChart(ctx, {
       type: "line",
       data: chartData,
       options: {
@@ -661,7 +664,7 @@ If we look to extrapolate the trends in the data we can try and estimate what wi
 
     // Step 7) Create the chart
     const ctx = document.getElementById("finalTrendChart").getContext("2d");
-    finalTrendChart = new Chart(ctx, {
+    finalTrendChart = new HomeAdvantageChart(ctx, {
       type: "line",
       data: finalData,
       options: {

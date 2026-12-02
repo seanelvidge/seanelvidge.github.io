@@ -7,8 +7,8 @@ const { Worker } = require("worker_threads");
 const Papa = require("papaparse");
 const lpSolver = require("javascript-lp-solver");
 
-const CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglandLeagueResults_wRanks.csv";
-const DEDUCT_CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglishTeamPointDeductions.csv";
+const CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/League_Results_Rankings.csv";
+const DEDUCT_CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/Club_Points_Adjustments.csv";
 const TIERS = [1, 2, 3, 4];
 
 const SIMS = Number.parseInt(process.env.SIMS || "1000000", 10);
@@ -741,7 +741,8 @@ function computePointsSoFar(playedRows, adjustments, seasonStr, knownTeams = [])
 async function fetchText(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
-  return res.text();
+  // Preserve the points-adjustment CSV's UTF-8 BOM in the source hash, just as a local read does.
+  return Buffer.from(await res.arrayBuffer()).toString("utf8");
 }
 
 async function main() {
@@ -816,7 +817,7 @@ async function main() {
   };
 
   for (const tier of TIERS) {
-    const seasonTier = seasonRows.filter((r) => String(r.Tier) === String(tier));
+    const seasonTier = seasonRows.filter((r) => String(r.Tier) === String(tier) && Number(r.Expunged) !== 1);
     const tierConfig = configuredTiers.get(String(tier));
     if (!seasonTier.length && !tierConfig) continue;
 

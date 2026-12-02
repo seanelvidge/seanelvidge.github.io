@@ -19,7 +19,7 @@ tags: football
     <button type="submit" id="rankings-add" class="rankings-button rankings-button-primary" disabled>Add to plot</button>
     <button type="button" id="rankings-clear" class="rankings-button" disabled>Clear teams</button>
   </form>
-  <p id="rankings-feedback" class="rankings-note" role="status" aria-live="polite">Loading match history (about 22 MB on the first visit)…</p>
+  <p id="rankings-feedback" class="rankings-note" role="status" aria-live="polite">Loading match history (about 33 MB on the first visit)…</p>
   <button type="button" id="rankings-retry" class="rankings-button" hidden>Try again</button>
   <div id="rankings-selected" class="rankings-selected" aria-label="Selected teams"></div>
 
@@ -44,7 +44,7 @@ tags: football
     <div id="rankings-cards" class="rankings-cards"></div>
   </section>
   <p id="rankings-data-note" class="rankings-note"></p>
-  <p class="rankings-note">Ratings are the scores recorded after each match (higher is stronger), rather than league positions. Lines stop at each team’s last recorded match, with breaks for gaps longer than a year. Data: <a href="https://github.com/seanelvidge/England-football-results/blob/main/EnglandLeagueResults_wRanks.csv">English league results and rankings</a>. Club colours: <a href="https://github.com/seanelvidge/England-football-results/blob/main/EnglishTeamLogos.csv">EnglishTeamLogos.csv</a>.</p>
+  <p class="rankings-note">Ratings are the scores recorded after each match (higher is stronger), rather than league positions. Lines stop at each team’s last recorded match, with breaks for gaps longer than a year. Data: <a href="https://github.com/seanelvidge/England-football-results/blob/main/League_Results_Rankings.csv">English league results and rankings</a>. Club colours: <a href="https://github.com/seanelvidge/England-football-results/blob/main/Club_Logos_Colours.csv">Club_Logos_Colours.csv</a>.</p>
   <noscript>This tool needs JavaScript to load the match data and draw the interactive chart.</noscript>
 </div>
 
@@ -69,7 +69,7 @@ The vertical axis is a **strength rating**, where a higher value means a stronge
 
 ### Data coverage and interpretation
 
-The chart reads the post-match home and away ratings in [EnglandLeagueResults_wRanks.csv](https://github.com/seanelvidge/England-football-results/blob/main/EnglandLeagueResults_wRanks.csv). The underlying [English league results database]({% post_url 2024-12-28-All_England_football_league_results %}) begins in 1888; individual clubs appear only where they have recorded ratings. Gaps between points can reflect periods outside the covered leagues and do not imply additional observations.
+The chart reads the post-match home and away ratings in [League_Results_Rankings.csv](https://github.com/seanelvidge/England-football-results/blob/main/League_Results_Rankings.csv). The underlying [English league results database]({% post_url 2024-12-28-All_England_football_league_results %}) begins in 1888; individual clubs appear only where they have recorded ratings. Gaps between points can reflect periods outside the covered leagues and do not imply additional observations.
 
 Use the [league-table generator]({{ '/leaguetable' | relative_url }}) for actual standings, or turn the latest strengths into [match outcome probabilities]({{ '/matchProbs' | relative_url }}). Comparisons over distant eras depend on the model and should not be interpreted as observed matches between those teams.
 

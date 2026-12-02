@@ -23,6 +23,7 @@
         aGoal: Number(a),
         Division: String(row.Division || "").trim(),
         Tier: String(row.Tier || "").trim(),
+        Expunged: Number(row.Expunged || 0),
       });
     }
     return matches.sort((a, b) => a.timestamp - b.timestamp);
@@ -56,16 +57,13 @@
   }
 
   function leagueTable(matches, deductions, config) {
-    let filtered = matches.filter(
+    const selected = matches.filter(
       (m) => inPeriod(m, config) && (!config.tier || m.Tier === config.tier) && (!config.division || m.Division === config.division)
     );
+    const filtered = selected.filter((m) => Number(m.Expunged) !== 1);
+    const expunged = selected.length - filtered.length;
     const notes = [];
-    const withdrawals = { "1931/1932": ["3", "Wigan Borough"], "1961/1962": ["4", "Accrington Stanley"] };
-    const withdrawal = withdrawals[config.season];
-    if (withdrawal && filtered.some((m) => m.Tier === withdrawal[0] && [m.HomeTeam, m.AwayTeam].includes(withdrawal[1]))) {
-      filtered = filtered.filter((m) => m.HomeTeam !== withdrawal[1] && m.AwayTeam !== withdrawal[1]);
-      notes.push(`${withdrawal[1]}’s expunged results are excluded.`);
-    }
+    if (expunged) notes.push(`Excluded ${expunged} expunged ${expunged === 1 ? "result" : "results"}.`);
     const stats = new Map();
     const blank = (Team) => ({ Team, Played: 0, Won: 0, Drawn: 0, Lost: 0, GF: 0, GA: 0, Points: 0, Adjustment: 0 });
     for (const m of filtered) {

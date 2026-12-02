@@ -1,6 +1,6 @@
 # Football club pages
 
-The `/teams/` directory links to a static page for every club in `EnglishTeamActivePeriods.csv`. Each page contains its statistics in the HTML. Visitors do not have to download the full results database or wait for a league table to be calculated.
+The `/teams/` directory links to a static page for every club in `Club_League_Participation.csv`. Each page contains its statistics in the HTML. Visitors do not have to download the full results database or wait for a league table to be calculated.
 
 ## Refreshing the data
 
@@ -16,10 +16,10 @@ bundle exec ruby scripts/check_team_pages.rb _site
 
 The generator reads four files from the same database checkout:
 
-- `EnglishTeamActivePeriods.csv`: club names, short names and membership periods.
-- `EnglishTeamLogos.csv`: crests and primary/secondary colours.
-- `EnglandLeagueResults_wRanks.csv`: scores, divisions and ratings after each match.
-- `EnglishTeamPointDeductions.csv`: dated points adjustments.
+- `Club_League_Participation.csv`: club names, short names and membership periods.
+- `Club_Logos_Colours.csv`: crests and primary/secondary colours.
+- `League_Results_Rankings.csv`: scores, divisions and ratings after each match.
+- `Club_Points_Adjustments.csv`: dated points adjustments.
 
 It writes `_data/football_teams.json`. Commit this initial snapshot so local builds also work without a database checkout or network connection. To reproduce a snapshot, pass `--as-of YYYY-MM-DD`; `--output FILE` allows a separate output for analysis. Matches and adjustments after that date are excluded. The snapshot records the database commit and SHA-256 hash of each input CSV.
 

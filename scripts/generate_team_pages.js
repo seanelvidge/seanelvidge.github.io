@@ -14,10 +14,10 @@ const ROOT = path.resolve(__dirname, "..");
 const OUTPUT = path.join(ROOT, "_data/football_teams.json");
 const ALIASES_FILE = path.join(ROOT, "assets/data/Alt_Names.csv");
 const FILES = {
-  periods: "EnglishTeamActivePeriods.csv",
-  logos: "EnglishTeamLogos.csv",
-  results: "EnglandLeagueResults_wRanks.csv",
-  deductions: "EnglishTeamPointDeductions.csv",
+  periods: "Club_League_Participation.csv",
+  logos: "Club_Logos_Colours.csv",
+  results: "League_Results_Rankings.csv",
+  deductions: "Club_Points_Adjustments.csv",
 };
 const SOURCE = "https://github.com/seanelvidge/England-football-results";
 
@@ -245,7 +245,7 @@ function snapshot(texts, asOf, sourceCommit = null) {
   if (!matches.length) throw new Error("No completed results by the chosen date.");
   const seasonYear = Math.max(...new Set(matches.map((m) => Number(m.Season.slice(0, 4)))));
   const season = `${seasonYear}/${seasonYear + 1}`;
-  const latestMatches = matches.filter((m) => m.Season === season);
+  const latestMatches = matches.filter((m) => m.Season === season && Number(m.Expunged) !== 1);
   for (const row of deductions) {
     if (!Number.isFinite(parseDate(row.Date)) || !String(row.Pts_deducted).trim() || !Number.isInteger(Number(row.Pts_deducted)))
       throw new Error(`Invalid points adjustment for ${row.Team}`);

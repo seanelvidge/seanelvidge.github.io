@@ -17,9 +17,11 @@ assert.equal(table.model_version, Match.MODEL_VERSION);
 assert.equal(table.simulation_version, Simulation.VERSION);
 assert.deepEqual(table.uncertainty, Simulation.DEFAULT_UNCERTAINTY);
 assert.equal(table.model_sha256, sha(modelPath));
-assert.equal(table.ranked_sha256, sha(path.join(path.dirname(modelPath), "EnglandLeagueResults_wRanks.csv")));
+const modelDir = path.dirname(path.resolve(modelPath));
+const csvDir = path.basename(modelDir) === ".github" ? path.dirname(modelDir) : modelDir;
+assert.equal(table.ranked_sha256, sha(path.join(csvDir, "League_Results_Rankings.csv")));
 assert.equal(model.ranked_sha256, table.ranked_sha256);
-assert.equal(table.deductions_sha256, sha(path.join(path.dirname(modelPath), "EnglishTeamPointDeductions.csv")));
+assert.equal(table.deductions_sha256, sha(path.join(csvDir, "Club_Points_Adjustments.csv")));
 assert.equal(table.last_result_date, model.as_of);
 const generator = crypto.createHash("sha256");
 for (const relative of ["generate_table_probs.js", "../assets/js/match-probabilities-data.js", "../assets/js/league-simulation.js"])

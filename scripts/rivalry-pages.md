@@ -1,6 +1,6 @@
 # Automatically updated rivalry pages
 
-The only data source is `EnglandLeagueResults.csv` from Sean's England-football-results repository. There is no scraping or additional results feed. Team pairs are discovered from the front matter of published `layout: rivalry` pages under `_pages/` (including subdirectories); all statistics use the shared head-to-head calculations. There is no separate list of pairs to edit in JavaScript.
+The only data source is `League_Results.csv` from Sean's England-football-results repository. There is no scraping or additional results feed. Team pairs are discovered from the front matter of published `layout: rivalry` pages under `_pages/` (including subdirectories); all statistics use the shared head-to-head calculations. There is no separate list of pairs to edit in JavaScript.
 
 ## Adding a rivalry
 
@@ -39,7 +39,7 @@ Both the refresh command and the offline preview below format their JSON with th
 For a reproducible, network-free JSON preview from a downloaded CSV:
 
 ```sh
-node scripts/generate_rivalry_snapshots.js /path/to/EnglandLeagueResults.csv 2026-09-06
+node scripts/generate_rivalry_snapshots.js /path/to/League_Results.csv 2026-09-06
 ```
 
 The live refresh only accepts the hard-coded first-party CSV URL and rejects redirects. HTTP errors, malformed data, missing rivalries, backwards coverage dates, or losing more than 5% of a rivalry's recorded meetings cause an error. Ordinary score corrections and small record corrections are allowed. A validated file replaces the local snapshot atomically; failures leave it untouched. A deployment error prevents publication, leaving the previously deployed site intact. If a large loss of historical records is intentional, investigate and review it before replacing the committed baseline.

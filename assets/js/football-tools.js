@@ -41,9 +41,9 @@
 
   async function load(withDeductions) {
     const [matches, clubs, deductions] = await Promise.all([
-      csv("EnglandLeagueResults.csv", ["Date", "Season", "HomeTeam", "AwayTeam", "hGoal", "aGoal", "Tier", "Division"], true),
-      csv("EnglishTeamLogos.csv", ["Team", "LogoURL", "PriColour"]).catch(() => null),
-      withDeductions ? csv("EnglishTeamPointDeductions.csv", ["Season", "Date", "Team", "Pts_deducted"]) : [],
+      csv("League_Results.csv", ["Date", "Season", "HomeTeam", "AwayTeam", "hGoal", "aGoal", "Tier", "Division", "Expunged"], true),
+      csv("Club_Logos_Colours.csv", ["Team", "LogoURL", "PriColour"]).catch(() => null),
+      withDeductions ? csv("Club_Points_Adjustments.csv", ["Season", "Date", "Team", "Pts_deducted"]) : [],
     ]);
     if (!matches.length) throw new Error("No completed matches were found in the results file.");
     return {

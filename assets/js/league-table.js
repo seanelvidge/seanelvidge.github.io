@@ -99,7 +99,9 @@
       UI.url({ ...UI.periodParams(config), tier: config.division ? undefined : config.tier || "all", division: config.division });
       if (!current.rows.length) {
         el("output").hidden = true;
-        status.textContent = "No matches found for this competition and period. Try another season, league or date range.";
+        status.textContent = current.notes.length
+          ? `No matches counted towards the standings. ${current.notes.join(" ")}`
+          : "No matches found for this competition and period. Try another season, league or date range.";
         return;
       }
       const divisions = [...new Set(current.matches.map((m) => m.Division))];

@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-09-09",
-  "database_through": "2026-09-07",
-  "source": "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults.csv",
-  "source_sha256": "8a5a8cc8cd0b4750fd3affdaa16a2df37b181b4179831a3ccd19101ef7c3153f",
+  "as_of": "2026-12-02",
+  "database_through": "2026-12-01",
+  "source": "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/League_Results.csv",
+  "source_sha256": "e9c684e4532feff24d767f56140d13b6109d6d0036b6faaf19eb4e7ce263615b",
   "rivalries": {
     "arsenal-vs-tottenham": {
       "teams": ["Arsenal", "Tottenham Hotspur"],
@@ -674,10 +674,10 @@
     },
     "liverpool-vs-everton": {
       "teams": ["Liverpool", "Everton"],
-      "played": 214,
+      "played": 215,
       "wins": [85, 59],
-      "draws": 70,
-      "goals": [299, 240],
+      "draws": 71,
+      "goals": [300, 241],
       "venue": [
         {
           "home": "Liverpool",
@@ -687,9 +687,9 @@
         },
         {
           "home": "Everton",
-          "played": 107,
+          "played": 108,
           "wins": [35, 35],
-          "draws": 37
+          "draws": 38
         }
       ],
       "first": {
@@ -703,12 +703,12 @@
         "tier": "1"
       },
       "latest": {
-        "date": "2026-04-19",
-        "season": "2025/2026",
+        "date": "2026-11-29",
+        "season": "2026/2027",
         "home": "Everton",
         "away": "Liverpool",
         "home_goals": 1,
-        "away_goals": 2,
+        "away_goals": 1,
         "division": "Premier League",
         "tier": "1"
       },
@@ -755,11 +755,21 @@
         }
       ],
       "premier": {
-        "played": 68,
+        "played": 69,
         "wins": [31, 11],
-        "draws": 26
+        "draws": 27
       },
       "recent": [
+        {
+          "date": "2026-11-29",
+          "season": "2026/2027",
+          "home": "Everton",
+          "away": "Liverpool",
+          "home_goals": 1,
+          "away_goals": 1,
+          "division": "Premier League",
+          "tier": "1"
+        },
         {
           "date": "2026-04-19",
           "season": "2025/2026",
@@ -847,16 +857,6 @@
           "away": "Everton",
           "home_goals": 2,
           "away_goals": 0,
-          "division": "Premier League",
-          "tier": "1"
-        },
-        {
-          "date": "2021-12-01",
-          "season": "2021/2022",
-          "home": "Everton",
-          "away": "Liverpool",
-          "home_goals": 1,
-          "away_goals": 4,
           "division": "Premier League",
           "tier": "1"
         }
@@ -1075,15 +1075,16 @@
         ["2025-02-12", 1, 2, 2, 82, 59],
         ["2025-04-02", 0, 1, 0, 83, 59],
         ["2025-09-20", 0, 2, 1, 84, 59],
-        ["2026-04-19", 1, 1, 2, 85, 59]
+        ["2026-04-19", 1, 1, 2, 85, 59],
+        ["2026-11-29", 1, 1, 1, 85, 59]
       ]
     },
     "manchester-united-vs-liverpool": {
       "teams": ["Manchester United", "Liverpool"],
-      "played": 186,
-      "wins": [71, 62],
+      "played": 187,
+      "wins": [71, 63],
       "draws": 53,
-      "goals": [251, 255],
+      "goals": [251, 259],
       "venue": [
         {
           "home": "Manchester United",
@@ -1093,8 +1094,8 @@
         },
         {
           "home": "Liverpool",
-          "played": 93,
-          "wins": [26, 43],
+          "played": 94,
+          "wins": [26, 44],
           "draws": 24
         }
       ],
@@ -1109,12 +1110,12 @@
         "tier": "2"
       },
       "latest": {
-        "date": "2026-05-03",
-        "season": "2025/2026",
-        "home": "Manchester United",
-        "away": "Liverpool",
-        "home_goals": 3,
-        "away_goals": 2,
+        "date": "2026-11-22",
+        "season": "2026/2027",
+        "home": "Liverpool",
+        "away": "Manchester United",
+        "home_goals": 4,
+        "away_goals": 0,
         "division": "Premier League",
         "tier": "1"
       },
@@ -1161,11 +1162,21 @@
         }
       ],
       "premier": {
-        "played": 68,
-        "wins": [31, 20],
+        "played": 69,
+        "wins": [31, 21],
         "draws": 17
       },
       "recent": [
+        {
+          "date": "2026-11-22",
+          "season": "2026/2027",
+          "home": "Liverpool",
+          "away": "Manchester United",
+          "home_goals": 4,
+          "away_goals": 0,
+          "division": "Premier League",
+          "tier": "1"
+        },
         {
           "date": "2026-05-03",
           "season": "2025/2026",
@@ -1253,16 +1264,6 @@
           "away": "Manchester United",
           "home_goals": 4,
           "away_goals": 0,
-          "division": "Premier League",
-          "tier": "1"
-        },
-        {
-          "date": "2021-10-24",
-          "season": "2021/2022",
-          "home": "Manchester United",
-          "away": "Liverpool",
-          "home_goals": 0,
-          "away_goals": 5,
           "division": "Premier League",
           "tier": "1"
         }
@@ -1453,15 +1454,16 @@
         ["2024-09-01", 0, 0, 3, 69, 62],
         ["2025-01-05", 1, 2, 2, 69, 62],
         ["2025-10-19", 1, 1, 2, 70, 62],
-        ["2026-05-03", 0, 3, 2, 71, 62]
+        ["2026-05-03", 0, 3, 2, 71, 62],
+        ["2026-11-22", 1, 4, 0, 71, 63]
       ]
     },
     "mancity-vs-manutd": {
       "teams": ["Manchester City", "Manchester United"],
-      "played": 174,
-      "wins": [53, 68],
+      "played": 175,
+      "wins": [54, 68],
       "draws": 53,
-      "goals": [244, 243],
+      "goals": [245, 243],
       "venue": [
         {
           "home": "Manchester City",
@@ -1471,8 +1473,8 @@
         },
         {
           "home": "Manchester United",
-          "played": 87,
-          "wins": [23, 36],
+          "played": 88,
+          "wins": [24, 36],
           "draws": 28
         }
       ],
@@ -1487,12 +1489,12 @@
         "tier": "2"
       },
       "latest": {
-        "date": "2026-01-17",
-        "season": "2025/2026",
+        "date": "2026-09-13",
+        "season": "2026/2027",
         "home": "Manchester United",
         "away": "Manchester City",
-        "home_goals": 2,
-        "away_goals": 0,
+        "home_goals": 0,
+        "away_goals": 1,
         "division": "Premier League",
         "tier": "1"
       },
@@ -1549,11 +1551,21 @@
         }
       ],
       "premier": {
-        "played": 58,
-        "wins": [21, 27],
+        "played": 59,
+        "wins": [22, 27],
         "draws": 10
       },
       "recent": [
+        {
+          "date": "2026-09-13",
+          "season": "2026/2027",
+          "home": "Manchester United",
+          "away": "Manchester City",
+          "home_goals": 0,
+          "away_goals": 1,
+          "division": "Premier League",
+          "tier": "1"
+        },
         {
           "date": "2026-01-17",
           "season": "2025/2026",
@@ -1641,16 +1653,6 @@
           "away": "Manchester United",
           "home_goals": 4,
           "away_goals": 1,
-          "division": "Premier League",
-          "tier": "1"
-        },
-        {
-          "date": "2021-11-06",
-          "season": "2021/2022",
-          "home": "Manchester United",
-          "away": "Manchester City",
-          "home_goals": 0,
-          "away_goals": 2,
           "division": "Premier League",
           "tier": "1"
         }
@@ -1829,7 +1831,8 @@
         ["2024-12-15", 0, 1, 2, 52, 67],
         ["2025-04-06", 1, 0, 0, 52, 67],
         ["2025-09-14", 0, 3, 0, 53, 67],
-        ["2026-01-17", 1, 2, 0, 53, 68]
+        ["2026-01-17", 1, 2, 0, 53, 68],
+        ["2026-09-13", 1, 0, 1, 54, 68]
       ]
     },
     "newcastle-vs-sunderland": {

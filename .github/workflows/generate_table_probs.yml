@@ -29,7 +29,7 @@ jobs:
           import re
           import urllib.request
 
-          CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglandLeagueResults_wRanks.csv"
+          CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/League_Results_Rankings.csv"
           JSON_PATH = os.path.join("assets", "data", "tableProbs.json")
           CONFIG_PATH = os.path.join("assets", "data", "tableProbsSeasonConfig.json")
 
@@ -110,7 +110,7 @@ jobs:
           hashes = {
             "ranked_sha256": csv_hash,
             "model_sha256": remote_hash(".github/football_model.json"),
-            "deductions_sha256": remote_hash("EnglishTeamPointDeductions.csv"),
+            "deductions_sha256": remote_hash("Club_Points_Adjustments.csv"),
             "generator_sha256": generator.hexdigest(),
           }
           should_run = any(saved.get(key) != value for key, value in hashes.items())

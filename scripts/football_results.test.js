@@ -71,21 +71,31 @@ test("2019/20 lower-division season standings use points per game, not raw point
   assert.equal(range.rows[0].Team, "B");
 });
 
-test("withdrawn clubs and the Leeds City/Port Vale inherited record are preserved", () => {
-  for (const [season, date, tier, club] of [
-    ["1931/1932", "1931-09-01", "3", "Wigan Borough"],
-    ["1961/1962", "1961-09-01", "4", "Accrington Stanley"],
+test("tables count the Blackburn–Chesterfield replay and head-to-head counts both matches", () => {
+  const season = "1972/1973";
+  const rows = normalise([
+    { ...match("1972-12-26", season, "Blackburn Rovers", "Chesterfield", 1, 2, "3"), Expunged: "1" },
+    { ...match("1973-03-14", season, "Blackburn Rovers", "Chesterfield", 0, 1, "3"), Expunged: "0" },
+  ]);
+  for (const selection of [
+    { season, tier: "3" },
+    { start: "1972-12-26", end: "1973-03-14", division: "Division 3" },
   ]) {
-    const result = D.leagueTable(normalise([match(date, season, club, "A", 1, 0, tier), match(date, season, "A", "B", 1, 0, tier)]), [], {
-      season,
-      tier,
-    });
-    assert.equal(
-      result.rows.some((r) => r.Team === club),
-      false
+    const table = D.leagueTable(rows, [], selection);
+    assert.deepEqual(
+      table.matches.map((m) => m.Date),
+      ["1973-03-14"]
     );
-    assert.equal(result.rows[0].Played, 1);
+    const [winner] = table.rows;
+    assert.deepEqual([winner.Team, winner.Played, winner.Won, winner.GF, winner.GA, winner.Points], ["Chesterfield", 1, 1, 1, 0, 2]);
   }
+  assert.equal(D.headToHead(rows, "Blackburn Rovers", "Chesterfield").meetings.length, 2);
+  const expungedDay = D.leagueTable(rows, [], { start: "1972-12-26", end: "1972-12-26" });
+  assert.deepEqual(expungedDay.rows, []);
+  assert.match(expungedDay.notes.join(" "), /1 expunged result/);
+});
+
+test("the Leeds City/Port Vale inherited record is preserved", () => {
   const rows = normalise([
     match("1919-09-01", "1919/1920", "Leeds City", "A", 1, 0, "2"),
     match("1920-01-01", "1919/1920", "Port Vale", "A", 2, 0, "2"),

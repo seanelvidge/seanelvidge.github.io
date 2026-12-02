@@ -3,8 +3,8 @@
 const Papa = require("papaparse");
 const solver = require("javascript-lp-solver");
 
-const CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglandLeagueResults_wRanks.csv";
-const DEDUCT_CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglishTeamPointDeductions.csv";
+const CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/League_Results_Rankings.csv";
+const DEDUCT_CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/Club_Points_Adjustments.csv";
 
 const targetTeam = process.argv[2];
 const targetPos = Number.parseInt(process.argv[3] || "0", 10);
@@ -221,7 +221,7 @@ async function main() {
   const [csvText, deductText, modelText] = await Promise.all([
     fetchText(CSV_URL),
     fetchText(DEDUCT_CSV_URL),
-    fetchText(CSV_URL.replace("EnglandLeagueResults_wRanks.csv", ".github/football_model.json")),
+    fetchText(new URL(".github/football_model.json", CSV_URL)),
   ]);
   const model = JSON.parse(modelText);
   const rows = Papa.parse(csvText, { header: true, skipEmptyLines: true }).data;
@@ -244,7 +244,7 @@ async function main() {
   }
 
   const seasonTier = rows.filter((r) => String(r.Season) === String(latestSeason) && String(r.Tier) === String(targetTier));
-  const played = seasonTier.filter((r) => r.Result === "H" || r.Result === "D" || r.Result === "A");
+  const played = seasonTier.filter((r) => Number(r.Expunged) !== 1 && ["H", "D", "A"].includes(r.Result));
   const teamSet = new Set();
   for (const r of played) {
     teamSet.add(r.HomeTeam);
@@ -271,8 +271,8 @@ async function main() {
     fixtures.push({ h: teamIndex.get(h), a: teamIndex.get(a), pH, pD, pA });
   }
 
-  const model = buildSolverModel(teams, fixtures, basePoints, idx, targetPos);
-  const res = solver.Solve(model);
+  const solverModel = buildSolverModel(teams, fixtures, basePoints, idx, targetPos);
+  const res = solver.Solve(solverModel);
   if (!res.feasible) {
     console.log(JSON.stringify({ feasible: false }));
     return;

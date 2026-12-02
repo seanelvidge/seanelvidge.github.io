@@ -45,7 +45,7 @@
 
   async function loadColours() {
     try {
-      const csv = await fetchCSV("EnglishTeamLogos.csv");
+      const csv = await fetchCSV("Club_Logos_Colours.csv");
       const result = Papa.parse(csv, { header: true, skipEmptyLines: "greedy" });
       if (!result.meta.fields?.includes("Team") || !result.meta.fields?.includes("PriColour")) throw new Error("Missing colour columns.");
       metadata = new Map(result.data.filter((row) => row.Team).map((row) => [row.Team.trim(), row]));
@@ -405,14 +405,14 @@
 
   async function load() {
     byId("retry").hidden = true;
-    feedback.textContent = "Loading match history (about 22 MB on the first visit)…";
+    feedback.textContent = "Loading match history (about 33 MB on the first visit)…";
     histories.clear();
     colourWarning = "";
     try {
       if (!window.Papa || !window.Chart || !window.luxon || !window.FootballRankingsData || !Chart.registry.plugins.get("zoom")) {
         throw new Error("A chart library could not be loaded. Check your connection and reload this page.");
       }
-      const [csv] = await Promise.all([fetchCSV("EnglandLeagueResults_wRanks.csv"), loadColours()]);
+      const [csv] = await Promise.all([fetchCSV("League_Results_Rankings.csv"), loadColours()]);
       feedback.textContent = "Preparing team histories…";
       await parseHistory(csv);
       if (!histories.size) throw new Error("No valid team ratings were found in the results file.");

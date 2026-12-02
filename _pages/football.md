@@ -17,7 +17,7 @@ This is the starting point for my football statistics: the underlying results da
 
 My [English football league results dataset]({% post_url 2024-12-28-All_England_football_league_results %}) brings together league results from **1888 onwards**, in a downloadable CSV covering England's top four league tiers as they developed. It includes match dates, teams, scores, seasons and divisions; a separate version includes modelled team-strength ratings.
 
-[Download the results CSV](https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults.csv) or [browse the source repository and supporting data](https://github.com/seanelvidge/England-football-results).
+[Download the results CSV](https://raw.githubusercontent.com/seanelvidge/England-football-results/main/League_Results.csv) or [browse the source repository and supporting data](https://github.com/seanelvidge/England-football-results).
 
 </div>
 

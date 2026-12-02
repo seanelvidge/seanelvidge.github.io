@@ -364,13 +364,13 @@ Position probabilities for the season.
     // ------------------------------------------------------------
     // Config
     // ------------------------------------------------------------
-    const CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglandLeagueResults_wRanks.csv";
+    const CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/League_Results_Rankings.csv";
     const PRECOMPUTED_URL = "{{ '/assets/data/tableProbs.json' | relative_url }}";
     const SEASON_CONFIG_URL = "{{ '/assets/data/tableProbsSeasonConfig.json' | relative_url }}";
-    const LOGO_CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglishTeamLogos.csv";
-    const DEDUCT_CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglishTeamPointDeductions.csv";
+    const LOGO_CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/Club_Logos_Colours.csv";
+    const DEDUCT_CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/Club_Points_Adjustments.csv";
 	const SHORTNAME_CSV_URL =
-    "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/EnglishTeamActivePeriods.csv";
+    "https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/Club_League_Participation.csv";
     const TIERS = [1, 2, 3, 4];
 
     window.tableProbsExamples = {};
@@ -1501,7 +1501,7 @@ Position probabilities for the season.
       let csvText;
       try {
         const [modelResponse, csvResponse] = await Promise.all([
-          fetch(CSV_URL.replace("EnglandLeagueResults_wRanks.csv", ".github/football_model.json"), { cache: "no-store" }),
+          fetch(new URL(".github/football_model.json", CSV_URL), { cache: "no-store" }),
           fetch(CSV_URL, { cache: "no-store" }),
         ]);
         if (!modelResponse.ok || !csvResponse.ok) throw new Error("Could not load the current football model.");
@@ -1550,7 +1550,7 @@ Position probabilities for the season.
           for (const tier of TIERS) {
             //logStatus(`Tier ${tier}: filtering…`);
 
-            const seasonTier = seasonRows.filter(r => String(r.Tier) === String(tier));
+            const seasonTier = seasonRows.filter(r => String(r.Tier) === String(tier) && Number(r.Expunged) !== 1);
             const tierConfig = configuredTiers.get(String(tier));
 
             if (!seasonTier.length && !tierConfig) {

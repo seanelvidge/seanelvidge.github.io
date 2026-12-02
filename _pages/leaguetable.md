@@ -79,7 +79,7 @@ tags: football
     <p class="rankings-note">Click a column heading to sort; “Pos” restores the standings. On small screens, choose “All columns” for the full statistics.</p>
   </section>
   <p id="league-data-note" class="rankings-note"></p>
-  <p class="rankings-note">Tables are reconstructed from <a href="https://github.com/seanelvidge/England-football-results">English league results</a>, with recorded <a href="https://github.com/seanelvidge/England-football-results/blob/main/EnglishTeamPointDeductions.csv">points adjustments</a>. Custom date ranges show only matches and points adjustments within that period.</p>
+  <p class="rankings-note">Tables are reconstructed from <a href="https://github.com/seanelvidge/England-football-results">English league results</a>, with recorded <a href="https://github.com/seanelvidge/England-football-results/blob/main/Club_Points_Adjustments.csv">points adjustments</a>. Expunged results are excluded. Custom date ranges show only matches and points adjustments within that period.</p>
   <noscript>Enable JavaScript to generate a league table.</noscript>
 </div>
 

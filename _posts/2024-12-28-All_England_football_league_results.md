@@ -6,25 +6,25 @@ description: Download English football league results from 1888 onwards as CSV, 
 tags: football
 thumbnail: assets/img/england_league_results.png
 image_decorative: true
-last_modified_at: 2026-09-06
+last_modified_at: 2026-12-02
 related_posts: true
 giscus_comments: true
 ---
 
-This article describes a plain text database of all England football (soccer) league results from 1888 to the present day (covering over 209,000 matches).
+This article describes a plain text database of all England football (soccer) league results from 1888 to the present day (covering over 213,000 matches).
 
 You can access the latest database on its dedicated github page: [England-football-results](https://github.com/seanelvidge/England-football-results/tree/main)
 
 ## Download the English football results CSV
 
-- [Download the match-results CSV](https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults.csv) for dates, seasons, clubs, scores and divisions.
-- [Download results with team-strength ratings](https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults_wRanks.csv) for the additional model estimates used by the [historical rankings chart]({{ '/teamRankings' | relative_url }}) and [match probability calculator]({{ '/matchProbs' | relative_url }}).
+- [Download the match-results CSV](https://raw.githubusercontent.com/seanelvidge/England-football-results/main/League_Results.csv) for dates, seasons, clubs, scores and divisions.
+- [Download results with team-strength ratings](https://raw.githubusercontent.com/seanelvidge/England-football-results/main/League_Results_Rankings.csv) for the additional model estimates used by the [historical rankings chart]({{ '/teamRankings' | relative_url }}) and [match probability calculator]({{ '/matchProbs' | relative_url }}).
 
 The database covers English league football from 1888 onwards, as divisions were introduced and reorganised. It is not a record of every competition: FA Cup, League Cup, European fixtures and friendlies are outside its scope. A club's absence in a period can reflect time outside the covered leagues, rather than a missing season of football. The newest recorded match date, rather than today's date, determines the available coverage.
 
 ## Coverage and columns
 
-The database is updated roughly every two days (although I am looking for approaches to speed this up) for the top four tiers in England: Premier League, EFL Championship, EFL League One and EFL League Two. The motivation for making the database is that I do a lot of statistical analysis on various bits and pieces in football (you can see some [here](https://seanelvidge.com/articles/tag/football/)), and not having an easy to read database really slows me down.
+The database is updated nightly for the top four tiers in England: Premier League, EFL Championship, EFL League One and EFL League Two. The motivation for making the database is that I do a lot of statistical analysis on various bits and pieces in football (you can see some [here](https://seanelvidge.com/articles/tag/football/)), and not having an easy to read database really slows me down.
 
 The [database](https://github.com/seanelvidge/England-football-results/tree/main) is a comma (",") delimited csv file with the following columns:
 
@@ -40,6 +40,9 @@ The [database](https://github.com/seanelvidge/England-football-results/tree/main
 | Division | name of the division the match was played in (string)                                                                                           |
 | Tier     | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (currently the Premier League) (integer) |
 | Result   | the result "H" (home win), "A" (away win), "D" (draw) (string)                                                                                  |
+| Expunged | 1 if the result was removed from the league standings, otherwise 0 (integer)                                                                    |
+
+Use only rows with `Expunged = 0` to reconstruct a league table. The [version 2 release notes]({% post_url 2026-12-01-All_England_football_league_results_version_2 %}) explain why the database keeps these matches.
 
 The data from 1888 to 2016 is based on that from:
 James P. Curley (2016). engsoccerdata: English Soccer Data 1871-2016. http://dx.doi.org/10.5281/zenodo.13158

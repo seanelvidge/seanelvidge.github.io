@@ -44,7 +44,7 @@ tags: football
     <p class="rankings-note">These are model estimates, not guarantees. They use each club’s latest recorded rating and the current year’s home-advantage adjustment, without accounting for line-ups or injuries. Historical or inactive clubs use their last recorded rating.</p>
   </section>
   <p id="match-data-note" class="rankings-note"></p>
-  <p class="rankings-note">Ratings from the <a href="https://github.com/seanelvidge/England-football-results/blob/main/EnglandLeagueResults_wRanks.csv">English football results database</a>. Explore <a href="{{ '/teamRankings' | relative_url }}">ratings over time</a> or <a href="{{ '/h2h' | relative_url }}">head-to-head results</a>.</p>
+  <p class="rankings-note">Ratings from the <a href="https://github.com/seanelvidge/England-football-results/blob/main/League_Results_Rankings.csv">English football results database</a>. Explore <a href="{{ '/teamRankings' | relative_url }}">ratings over time</a> or <a href="{{ '/h2h' | relative_url }}">head-to-head results</a>.</p>
   <noscript>Enable JavaScript to calculate match probabilities.</noscript>
 </div>
 

@@ -10,7 +10,7 @@ const prettier = require("prettier");
 const D = require("../assets/js/football-results-data.js");
 const { parseDate } = require("../assets/js/team-rankings-data.js");
 const { readRivalryPages, PAGES_PATH } = require("./rivalry_pages.js");
-const CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults.csv";
+const CSV_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/League_Results.csv";
 const OUTPUT_PATH = path.join(__dirname, "../_data/football_rivalries.json");
 
 async function serializeSnapshot(data) {

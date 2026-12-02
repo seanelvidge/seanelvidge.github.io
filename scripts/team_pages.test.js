@@ -92,6 +92,21 @@ test("current standings use the latest season and only adjustments effective by 
   assert.equal(snapshot(inputs(rows, roster, credit), "2025-09-05").leagues[0].rows.find((c) => c.team === "Beta").points, 9);
 });
 
+test("an expunged match contributes to club records and ratings but earns no league points", () => {
+  const data = snapshot(
+    inputs([
+      { ...rows[0], Expunged: 0 },
+      { ...rows[1], Expunged: 1 },
+    ]),
+    "2025-08-01"
+  );
+  const alpha = data.clubs.find((club) => club.name === "Alpha");
+  assert.equal(alpha.match_count, 2);
+  assert.equal(alpha.rating.value, 1010);
+  assert.equal(alpha.standing, null);
+  assert.deepEqual(data.leagues, []);
+});
+
 test("equal table records and ratings receive joint ranks; empty win/loss records stay empty", () => {
   const data = snapshot(inputs([match("2025-08-01", "Alpha", "Beta", 0, 0, 1000, 1000)], roster, []), "2025-08-02");
   assert.deepEqual(
@@ -197,7 +212,7 @@ test("unknown club errors identify only missing names and distinguish self-match
     ["Unknown", "Other", "Unknown, Other"],
   ]) {
     assert.throws(() => snapshot(inputs([{ ...rows[1], HomeTeam, AwayTeam }]), "2025-09-05"), {
-      message: `Match club name(s) missing from EnglishTeamActivePeriods.csv: ${missing} (match on 2025-08-01: ${HomeTeam} / ${AwayTeam}). Use the Team column, not ShortName.`,
+      message: `Match club name(s) missing from Club_League_Participation.csv: ${missing} (match on 2025-08-01: ${HomeTeam} / ${AwayTeam}). Use the Team column, not ShortName.`,
     });
   }
   assert.throws(() => snapshot(inputs([{ ...rows[1], AwayTeam: "Alpha" }]), "2025-09-05"), {

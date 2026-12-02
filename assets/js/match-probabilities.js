@@ -112,9 +112,9 @@
     try {
       if (!window.Chart) throw new Error("The chart library could not load. Reload the page to try again.");
       const [rows, clubs, activity, model] = await Promise.all([
-        UI.csv("EnglandLeagueResults_wRanks.csv", D.REQUIRED_COLUMNS, true, false),
-        UI.csv("EnglishTeamLogos.csv", ["Team", "LogoURL", "PriColour"]).catch(() => null),
-        UI.csv("EnglishTeamActivePeriods.csv", ["Team", "ActivePeriods"]).catch(() => null),
+        UI.csv("League_Results_Rankings.csv", D.REQUIRED_COLUMNS, true, false),
+        UI.csv("Club_Logos_Colours.csv", ["Team", "LogoURL", "PriColour"]).catch(() => null),
+        UI.csv("Club_League_Participation.csv", ["Team", "ActivePeriods"]).catch(() => null),
         fetch("https://raw.githubusercontent.com/seanelvidge/England-football-results/refs/heads/main/.github/football_model.json", {
           cache: "no-store",
         }).then((response) => {
