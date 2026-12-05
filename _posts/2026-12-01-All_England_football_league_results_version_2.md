@@ -4,7 +4,7 @@ title: All England football league results (v2)
 date: 2026-12-01 10:40:00
 description: Version 2 of the database of all English football league results from 1888 onwards as a plain text file.
 tags: football
-thumbnail: assets/img/england_league_results.png
+thumbnail: assets/img/English_Football_Results.png
 image_decorative: true
 related_posts: true
 giscus_comments: true
