@@ -3,6 +3,7 @@ layout: page
 title: English Football Points Adjustments
 description: Explore points deducted, added or restored in English league football, with the recorded reason for each decision.
 importance: 2.5
+img: assets/img/English_Football_Points_Adjustment.png
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/team-rankings.css' | relative_url }}">
