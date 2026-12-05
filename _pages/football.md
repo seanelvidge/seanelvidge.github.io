@@ -8,7 +8,7 @@ seo:
   type: CollectionPage
 ---
 
-Football supplies an almost unlimited collection of questions that can be tested with data. Does home advantage change over time? Is 40 points enough to avoid relegation? And is a club's "bogey ground" really more than a memorable run of bad results?
+Football supplies an almost unlimited collection of questions that can be tested with data. [Does home advantage change over time]({% post_url 2025-01-13-Home_advantage_in_English_football %})? [Is 40 points enough to avoid relegation]({% post_url 2025-11-08-40_points_to_avoid_relegation %})? And is a [club's "bogey ground" really more than a memorable run of bad results]({% post_url 2025-12-12-Football_bogey_grounds %})?
 
 This is the starting point for my football statistics: the underlying results database, tools for exploring it, and selected articles explaining what the numbers can, and cannot, tell us.
 
