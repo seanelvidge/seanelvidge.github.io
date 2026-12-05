@@ -1636,15 +1636,13 @@ Position probabilities for the season.
 
 ## English football league-position probabilities
 
-This league table predictor estimates where clubs could finish by combining the current season's results, team-strength ratings and simulated remaining fixtures. Each row shows a distribution over finishing places, rather than one supposedly certain final position.
+This league table predictor estimates where clubs could finish by combining the current season's results, team-strength ratings and simulated remaining fixtures. Each row shows the distribution of possible finishing positions.
 
 ### How the forecast is made
 
-The tool simulates the remaining fixtures using team ratings that learn from both results and winning margins. The new article, [Does a 4–0 Win Tell Us More Than a 1–0 Win?]({% post_url 2026-10-24-Football_rankings_and_winning_margins %}), explains the update and its historical validation, building on the [original Bayesian rating model]({% post_url 2025-12-15-Football_team_rankings %}) and the [English league results database]({% post_url 2024-12-28-All_England_football_league_results %}).
+The tool simulates the remaining fixtures using team ratings that learn from both results and winning margins. The article, [Does a 4–0 Win Tell Us More Than a 1–0 Win?]({% post_url 2026-10-24-Football_rankings_and_winning_margins %}), explains how winning margins are used and provides validation of the approach, this article builds on the [original Bayesian rating model]({% post_url 2025-12-15-Football_team_rankings %}) and the [English league results database]({% post_url 2024-12-28-All_England_football_league_results %}).
 
-Each simulated season draws one uncertain strength for each team and holds it fixed across that team's remaining matches. This gives a wider range of possible finishes when much of the season remains: a team that is stronger than our estimate can perform better across many games together. The [league-position methodology article]({% post_url 2025-12-22-League_table_prediction_probabilities %}) explains this uncertainty and the simulator's random tie-breaks on points. Simulations use a fixed random seed for reproducibility; the page displays the season and update information for the available forecast.
-
-Groups such as top six and bottom three summarise finishing-place probabilities; they are not a complete model of promotion, play-offs or competition-specific relegation rules. Simulation estimates are not guarantees, and small displayed probabilities may reflect rounding or the finite number of simulated seasons. Check the update information before treating a forecast as current.
+For each of the one million simulated seasons each team is assigned a 'strength' based on the current teams rating, taking into account our uncertainty in that estimate. That team strength is then held constant across their remaining matches. The [league-position methodology article]({% post_url 2025-12-22-League_table_prediction_probabilities %}) explains this uncertainty and the simulator's random tie-breaks on points.
 
 ### Historical tables or predictions?
 
