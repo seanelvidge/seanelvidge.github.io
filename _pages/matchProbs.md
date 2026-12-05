@@ -59,7 +59,7 @@ tags: football
 
 ## Football match outcome probabilities
 
-Estimate the chances of a home win, draw or away win using each team's latest recorded strength rating. Home and away are different roles: swapping the clubs changes the home-advantage contribution. The three probabilities sum to 100% before display rounding.
+Estimate the chances of a home win, draw or away win using each team's latest recorded strength rating (home and away matters since we estimate the contribution for home-advantage).
 
 ### How the calculation works
 
