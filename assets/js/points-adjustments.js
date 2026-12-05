@@ -57,7 +57,7 @@
     const when = element("td");
     when.append(time, element("span", "adjustment-season", record.season));
     const badge = element("span", "adjustment-points", signedPoints.format(record.points));
-    badge.dataset.type = record.type;
+    badge.setAttribute("data-type", record.type);
     const points = element("td");
     points.append(badge);
     row.append(name, when, points, element("td", null, record.notes || "—"));
