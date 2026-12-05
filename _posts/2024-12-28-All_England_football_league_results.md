@@ -6,7 +6,6 @@ description: Download English football league results from 1888 onwards as CSV, 
 tags: football
 thumbnail: assets/img/england_league_results.png
 image_decorative: true
-last_modified_at: 2026-12-02
 related_posts: true
 giscus_comments: true
 ---
@@ -42,12 +41,13 @@ The [database](https://github.com/seanelvidge/England-football-results/tree/main
 | Result   | the result "H" (home win), "A" (away win), "D" (draw) (string)                                                                                  |
 | Expunged | 1 if the result was removed from the league standings, otherwise 0 (integer)                                                                    |
 
-Use only rows with `Expunged = 0` to reconstruct a league table. The [version 2 release notes]({% post_url 2026-12-01-All_England_football_league_results_version_2 %}) explain why the database keeps these matches.
+Use only rows with `Expunged = 0` to reconstruct your own league tables (you can use [my league table generator here](https://seanelvidge.com/leaguetable)).
 
-The data from 1888 to 2016 is based on that from:
-James P. Curley (2016). engsoccerdata: English Soccer Data 1871-2016. http://dx.doi.org/10.5281/zenodo.13158
+Whilst numerous databases of English football league results are available online, both as interactive websites and downloadable datasets, this database aims to be the most comprehensive, accurate and thoroughly verified record available. An extensive historical audit, combining human expertise with AI-assisted research, has identified and corrected hundreds of errors that have persisted across existing historical databases, including incorrect scorelines and fixture dates. You can read more details about [this process here]({% post_url 2026-12-01-All_England_football_league_results_version_2 %}).
 
-Such a long database of results leads to some confusion around team names, the answer to the most common set of questions I have received in terms of team names:
+Club names can be a source of confusion when dealing with such an extensive historical record. A detailed history of club name changes is also [available on my github page](https://github.com/seanelvidge/England-football-results#english-team-names). For consistency, the most recent name of each club is used throughout the database, rather than the name under which it competed at the time of each fixture. Whilst this means that some fixtures are presented differently from contemporary records, it greatly simplifies statistical analysis across the full history of English league football.
+
+To complement the [club name history dataset](https://github.com/seanelvidge/England-football-results#english-team-names), the answer to the most common set of questions I have received in terms of team names:
 
 - [Accrington F.C.](https://en.wikipedia.org/wiki/Accrington_F.C.) is a different team to [Accrington Stanley](https://en.wikipedia.org/wiki/Accrington_Stanley_F.C.). Acrrington F.C. were one of the founder members of the Football League, but unfortunately were dissolved in 1896.
 - [Brighton & Hove Albion](https://en.wikipedia.org/wiki/Brighton_%26_Hove_Albion_F.C.), [New Brighton Tower](https://en.wikipedia.org/wiki/New_Brighton_Tower_F.C.) and [New Brighton](https://en.wikipedia.org/wiki/New_Brighton_A.F.C.) are all different clubs. New Brighton Tower were in existence from 1896-1901 and whilst Brighton & Hove Albion were formed in 1901, the "spiritual" successor to New Brighton Tower, was New Brighton (1921-1983 and 1993-2012; originally formed by the relocation of [South Liverpool](<https://en.wikipedia.org/wiki/South_Liverpool_F.C._(1890s)>))
